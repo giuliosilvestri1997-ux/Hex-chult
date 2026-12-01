@@ -1,0 +1,49 @@
+/* Mobile-first refinements: keep the app usable without shrinking the hexes. */
+@media (max-width: 680px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { min-width: 320px; padding-bottom: env(safe-area-inset-bottom); }
+  .topbar { position: sticky; top: 0; z-index: 5; padding-left: max(4%, env(safe-area-inset-left)); padding-right: max(4%, env(safe-area-inset-right)); }
+  .brand { gap: 7px; font-size: 11px; }
+  .button-quiet { min-height: 44px; padding-left: 8px; }
+  .layout { width: min(100% - 28px, 560px); margin: 22px auto 30px; gap: 8px; }
+  .intro-row { gap: 16px; }
+  h1 { font-size: clamp(24px, 7vw, 32px); }
+  .progress-card { padding: 12px 13px 10px; }
+  .map-toolbar { min-height: 56px; gap: 8px; padding: 9px 10px; }
+  .map-title { gap: 7px; }
+  .map-title strong { font-size: 8px; letter-spacing: .07em; }
+  .map-title small { font-size: 9px; }
+  .map-pin { font-size: 20px; }
+  .map-actions { gap: 8px; }
+  .icon-button { width: 40px; height: 40px; border-radius: 6px; font-size: 22px; touch-action: manipulation; }
+  .map-frame { display: block; min-height: 340px; max-height: min(62vh, 560px); overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
+  .map-paper { display: block; width: max-content; min-width: 100%; min-height: 340px; padding: 30px 16px; transform-origin: top left; }
+  .hex-map { display: block; width: 620px; min-width: 620px; max-width: none; height: auto; }
+  .hex-cell { cursor: pointer; }
+  .hex-cell polygon { stroke-width: 1.6; }
+  .hex-cell.is-selected polygon { stroke-width: 3; }
+  .map-compass { position: sticky; left: calc(100% - 36px); top: 10px; width: 20px; margin-top: -28px; pointer-events: none; }
+  .map-footer { padding: 11px 2px 6px; }
+  .legend { flex-wrap: wrap; gap: 9px 13px; }
+  .legend span { font-size: 10px; }
+  .sidebar { gap: 11px; }
+  .panel { padding: 17px; }
+  .panel-hint { font-size: 12px; }
+  select { height: 44px; font-size: 16px; }
+  .explored-toggle { min-height: 52px; }
+  .explored-toggle strong { font-size: 12px; }
+  .explored-toggle small { font-size: 10px; }
+  textarea { min-height: 120px; padding: 11px; font-size: 16px; }
+  .terrain-key { gap: 15px 8px; }
+  .terrain-key span { font-size: 11px; }
+  .site-footer { padding: 16px max(4%, env(safe-area-inset-right)) 16px max(4%, env(safe-area-inset-left)); }
+}
+@media (max-width: 380px) {
+  .campaign-label { max-width: 115px; overflow: hidden; white-space: nowrap; }
+  .map-title small { max-width: 145px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .map-toolbar { padding-left: 8px; padding-right: 8px; }
+  .icon-button { width: 36px; height: 40px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .map-frame { max-height: 70vh; }
+}
